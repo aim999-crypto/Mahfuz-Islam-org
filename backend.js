@@ -9,7 +9,7 @@ async function sb(path,o={}){
  if(!r.ok)throw{status:r.status,d};return d}
 const tokOf=o=>((o.headers&&(o.headers.authorization||o.headers.Authorization))||'').replace('Bearer ','').trim();
 const cl=(s,n)=>String(s??'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
-const SOC=['instagram','tiktok','facebook','telegram','whatsapp'],SET='/rest/v1/settings?id=eq.1&select=social,moderate';
+const SOC=['instagram','tiktok','facebook','telegram','whatsapp','support'],SET='/rest/v1/settings?id=eq.1&select=social,moderate';
 window.fetch=async(u,o={})=>{
  if(typeof u!=='string'||!u.startsWith('/api/'))return _f(u,o);
  if(!C.url||!C.key)return R({error:'Backend not set up yet. Fill config.js.'},503);
